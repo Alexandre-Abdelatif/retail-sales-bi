@@ -1,0 +1,14 @@
+step,label,lines,amount
+0,Workbook total,1067371,19287250.568
+1,Less: Lines of 1-9 December 2010 present in both sheets,-22523,-377488.45
+2,Less: Postage and carriage charged to customers,-3788,-433410.51
+3,"Less: Amazon fees, bank charges, charity commission",-152,264936.179
+4,Less: Bad debt adjustments,-6,147614.08
+5,"Less: Manual entries and adjustments, no product given",-1473,36399.28
+6,"Less: Discounts, no product given",-173,12879.63
+7,Less: Samples,-102,6000.85
+8,Less: Gift vouchers,-101,-1686.61
+9,Less: Test products,-17,-203.5
+10,"Less: Lines at price zero (stock corrections, gifts)",-5973,0.0
+11,Less: Orders typed and cancelled the same day,-2452,0.0
+12,Net revenue in the reports,1030611,18942291.517

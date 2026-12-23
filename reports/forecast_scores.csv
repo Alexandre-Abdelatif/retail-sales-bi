@@ -1,0 +1,9 @@
+period,model,forecasts,wape,bias,mae
+choice,Same week last year,104,0.2212,0.0774,31373.0219
+choice,Mean of the last 4 weeks,104,0.1882,-0.0442,26696.2156
+choice,Last year x recent growth,104,0.2053,0.0083,29115.1131
+choice,Last year x half the recent growth,104,0.2129,0.0428,30199.8808
+test,Same week last year,136,0.1765,-0.0578,37874.546
+test,Mean of the last 4 weeks,136,0.2284,-0.1923,49010.7481
+test,Last year x recent growth,136,0.1785,0.0397,38307.6352
+test,Last year x half the recent growth,136,0.1698,-0.0091,36422.2559

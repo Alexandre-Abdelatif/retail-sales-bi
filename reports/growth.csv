@@ -1,0 +1,6 @@
+customer_group,customers,year_1,year_2,change
+Won: no order in year 1,1587,-408.07,1369065.101,1369473.171
+No customer number,0,1063321.21,1403798.02,340476.81
+Returns only,23,-1404.88,-1.25,1403.63
+Ordered in both years,2705,7103739.261,6543429.282,-560309.979
+Lost: no order in year 2,1531,1023305.113,-3918.78,-1027223.893

@@ -1,0 +1,105 @@
+{
+  "all": {
+    "net_revenue": 18942291.517,
+    "gross_sales": 19323061.207,
+    "returns_value": 380769.69,
+    "return_rate": 0.0197,
+    "orders": 39412.0,
+    "average_order_value": 490.2837,
+    "units_sold": 11011675.0,
+    "active_customers": 5851.0,
+    "new_customers": 5851.0,
+    "repeat_customers": 4229.0,
+    "repeat_rate": 0.7228,
+    "unidentified_share": 0.1356
+  },
+  "year_1": {
+    "net_revenue": 9188552.634,
+    "gross_sales": 9371512.974,
+    "returns_value": 182960.34,
+    "return_rate": 0.0195,
+    "orders": 19692.0,
+    "average_order_value": 475.9046,
+    "units_sold": 5608548.0,
+    "active_customers": 4236.0,
+    "new_customers": 4236.0,
+    "repeat_customers": 2809.0,
+    "repeat_rate": 0.6631,
+    "unidentified_share": 0.1157
+  },
+  "year_2": {
+    "net_revenue": 9312372.373,
+    "gross_sales": 9505062.623,
+    "returns_value": 192690.25,
+    "return_rate": 0.0203,
+    "orders": 18908.0,
+    "average_order_value": 502.7006,
+    "units_sold": 5171110.0,
+    "active_customers": 4292.0,
+    "new_customers": 1587.0,
+    "repeat_customers": 2739.0,
+    "repeat_rate": 0.6382,
+    "unidentified_share": 0.1507
+  },
+  "autumn_share_year_2": 0.3768,
+  "duplicates_kept": {
+    "lines": 11741,
+    "net_revenue": 53452.21,
+    "product_repeated_in_an_invoice": 20124,
+    "of_which_same_quantity": 9998
+  },
+  "key_accounts": {
+    "customers": 43.0,
+    "year_1": 2305109.063,
+    "year_2": 2092309.17,
+    "down_30_percent": 17.0,
+    "lost_on_them": 456218.821
+  },
+  "at_risk_today": {
+    "customers": 847.0,
+    "year_1": 1719120.165,
+    "year_2": 981195.331
+  },
+  "at_risk_who_returned": {
+    "customers": 323,
+    "revenue_per_customer": 762.08
+  },
+  "reactivation_scenario": {
+    "customers": 42,
+    "revenue": 32007.36
+  },
+  "retention_after_first_month": 0.181,
+  "forecast": {
+    "best_on_choice_period": "Mean of the last 4 weeks",
+    "chosen": "Same week last year",
+    "interval_coverage_on_test": 0.8235,
+    "december_2010_wape": 0.2588,
+    "next_weeks": 1141542.67
+  },
+  "repurchase_model": "Logistic regression",
+  "kmeans": {
+    "date": "2011-09-10",
+    "customers": 5254,
+    "clusters": 6,
+    "explained_by_rules": {
+      "bought": 0.2306,
+      "log_revenue": 0.273
+    },
+    "explained_by_kmeans": {
+      "bought": 0.2263,
+      "log_revenue": 0.285
+    },
+    "agreement_rules_kmeans": 0.3154,
+    "kmeans_stability": 0.8942,
+    "silhouette_by_clusters": {
+      "2": 0.4558,
+      "3": 0.355,
+      "4": 0.3758,
+      "5": 0.332,
+      "6": 0.3258,
+      "7": 0.285,
+      "8": 0.2827
+    },
+    "silhouette_of_rules": 0.1593
+  }
+}

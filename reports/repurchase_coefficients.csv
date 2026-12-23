@@ -1,0 +1,7 @@
+feature,coefficient
+orders,0.6257
+net_revenue,0.3139
+orders_last_90_days,0.1969
+recency_days,-0.0974
+tenure_days,-0.058
+products,0.0416

@@ -1,0 +1,9 @@
+period,model,customers,bought,auc,brier,average_probability,bought_in_top_20
+choice,Rule: days since last order,3888,0.3876,0.7287,0.2027,0.3894,0.6384
+choice,Rule: RFM segment,3888,0.3876,0.7544,0.1926,0.4506,0.7169
+choice,Logistic regression,3888,0.3876,0.7765,0.1814,0.4128,0.7889
+choice,Gradient boosting,3888,0.3876,0.781,0.1787,0.4093,0.7954
+test,Rule: days since last order,3224,0.5775,0.6821,0.2429,0.4244,0.7717
+test,Rule: RFM segment,3224,0.5775,0.7188,0.2161,0.4824,0.8106
+test,Logistic regression,3224,0.5775,0.7443,0.2297,0.4083,0.9084
+test,Gradient boosting,3224,0.5775,0.7449,0.2281,0.4133,0.9053

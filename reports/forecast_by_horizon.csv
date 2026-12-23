@@ -1,0 +1,33 @@
+model,horizon,forecasts,wape,bias,mae
+Same week last year,1,17,0.2068,-0.0495,38289.6101
+Same week last year,2,17,0.2052,-0.0544,39629.4877
+Same week last year,3,17,0.1985,-0.0722,39542.9583
+Same week last year,4,17,0.1893,-0.0673,39052.3712
+Same week last year,5,17,0.1748,-0.0666,38323.7248
+Same week last year,6,17,0.1627,-0.0598,37477.3601
+Same week last year,7,17,0.1535,-0.0535,36417.4565
+Same week last year,8,17,0.1394,-0.0415,34263.3994
+Mean of the last 4 weeks,1,17,0.1822,-0.0639,33732.894
+Mean of the last 4 weeks,2,17,0.1787,-0.1028,34519.1713
+Mean of the last 4 weeks,3,17,0.1879,-0.1299,37413.2181
+Mean of the last 4 weeks,4,17,0.1934,-0.16,39892.8042
+Mean of the last 4 weeks,5,17,0.2244,-0.2097,49201.508
+Mean of the last 4 weeks,6,17,0.2559,-0.2476,58927.533
+Mean of the last 4 weeks,7,17,0.2704,-0.2698,64171.6167
+Mean of the last 4 weeks,8,17,0.3019,-0.2951,74227.24
+Last year x recent growth,1,17,0.2142,0.0499,39661.0005
+Last year x recent growth,2,17,0.1912,0.0438,36927.045
+Last year x recent growth,3,17,0.1857,0.026,36979.3567
+Last year x recent growth,4,17,0.1733,0.0288,35763.7372
+Last year x recent growth,5,17,0.1761,0.0278,38605.8641
+Last year x recent growth,6,17,0.1612,0.0348,37130.6072
+Last year x recent growth,7,17,0.1663,0.0454,39468.7182
+Last year x recent growth,8,17,0.1705,0.0586,41924.7522
+Last year x half the recent growth,1,17,0.2092,0.0002,38719.0665
+Last year x half the recent growth,2,17,0.1943,-0.0053,37538.2222
+Last year x half the recent growth,3,17,0.1911,-0.0231,38064.1426
+Last year x half the recent growth,4,17,0.1709,-0.0192,35255.9446
+Last year x half the recent growth,5,17,0.1658,-0.0194,36349.5395
+Last year x half the recent growth,6,17,0.1499,-0.0125,34517.5671
+Last year x half the recent growth,7,17,0.1516,-0.004,35985.4233
+Last year x half the recent growth,8,17,0.1422,0.0086,34948.1418
