@@ -76,6 +76,8 @@ K-means does no better, and its groups must be named afterwards. The statistical
 
 The series is net revenue for 104 full weeks. The shop closes for a week after Christmas; these weeks count as zero.
 
+![Net revenue by month](monthly_revenue.png)
+
 With two years, each week of the year has been seen only once before. Methods that learn a season from several years (Holt-Winters, SARIMA) are out of reach. I compared four simple rules by forecasting eight weeks ahead from each possible week, using only the weeks before it.
 
 | Method | Error, choice period | Error, test period | Bias, test period |
@@ -90,6 +92,8 @@ Error is the sum of absolute errors divided by the sum of sales. The choice peri
 A method replaces "same week last year" only if it is the best on the first period and beats it on the second. The recent mean won the first period, when sales are flat, and failed on the second, because it cannot see the autumn peak coming. So the simple rule stays. The last method did slightly better in both periods (0.7 to 0.8 points). With so few independent weeks, this gain is too small to rely on.
 
 **Interval.** The 80% interval uses the past ratios between actual and forecast. Set on the choice period, it held 82% of the test weeks.
+
+![Forecast](forecast.png)
 
 **Weak point.** The rolling test does not include Christmas, because it needs 60 weeks of history. For the four weeks from 6 December 2010, "same week last year" was wrong by 26%. The coming weeks are the same season, so expect an error closer to 26% than to 18%.
 
