@@ -1,0 +1,17 @@
+# The project itself
+-e .
+# Data and analysis
+duckdb==2.0.1
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+python-calamine==0.11.0
+scipy==1.18.1
+scikit-learn==1.10.0
+# Charts and dashboard
+matplotlib==3.11.2
+plotly==7.2.0
+streamlit==1.69.0
+# Quality
+pytest==9.2.0
+ruff==0.17.8

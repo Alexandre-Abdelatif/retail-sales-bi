@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-bi"
+version = "1.0.0"
+description = "Sales, customers and forecast of an online retailer: SQL star schema, KPIs, dashboard"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+retail_bi = ["sql/*.sql"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "D1", "N", "NPY", "RUF"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"src/retail_bi/charts.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
