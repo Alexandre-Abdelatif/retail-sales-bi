@@ -1,0 +1,186 @@
+// Paste this whole file in the DAX query view of Power BI Desktop.
+// 1. "Update model with changes" adds the 16 measures to the model.
+// 2. "Run" returns the control tables: compare them with expected_values.csv
+//    and expected_cohorts.csv.
+// dim_date must be marked as the date table first.
+
+DEFINE
+    /// Sales less returns, in pounds. Products only.
+    MEASURE fact_sales[Net revenue] =
+        SUM ( fact_sales[amount] )
+
+    /// Value of the product lines invoiced, before returns.
+    MEASURE fact_sales[Gross sales] =
+        CALCULATE ( [Net revenue], KEEPFILTERS ( fact_sales[line_type] = "sale" ) )
+
+    /// Value of the products returned, as a positive number.
+    MEASURE fact_sales[Returns value] =
+        - CALCULATE ( [Net revenue], KEEPFILTERS ( fact_sales[line_type] = "return" ) )
+
+    /// Returns value divided by gross sales.
+    MEASURE fact_sales[Return rate] =
+        DIVIDE ( [Returns value], [Gross sales] )
+
+    /// Number of invoices with at least one product sold.
+    MEASURE fact_sales[Orders] =
+        CALCULATE (
+            DISTINCTCOUNT ( fact_sales[invoice_no] ),
+            KEEPFILTERS ( fact_sales[line_type] = "sale" )
+        )
+
+    /// Gross sales per order.
+    MEASURE fact_sales[Average order value] =
+        DIVIDE ( [Gross sales], [Orders] )
+
+    /// Units invoiced, before returns.
+    MEASURE fact_sales[Units sold] =
+        CALCULATE (
+            SUM ( fact_sales[quantity] ),
+            KEEPFILTERS ( fact_sales[line_type] = "sale" )
+        )
+
+    /// Customers with a number (not 0) and at least one order.
+    MEASURE fact_sales[Active customers] =
+        CALCULATE (
+            DISTINCTCOUNT ( fact_sales[customer_key] ),
+            KEEPFILTERS ( fact_sales[line_type] = "sale" ),
+            KEEPFILTERS ( fact_sales[customer_key] <> 0 )
+        )
+
+    /// Active customers whose first order is in the selection.
+    MEASURE fact_sales[New customers] =
+        CALCULATE ( [Active customers], KEEPFILTERS ( fact_sales[is_first_order_day] = TRUE () ) )
+
+    /// Active customers with two orders or more in the selection.
+    MEASURE fact_sales[Repeat customers] =
+        COUNTROWS (
+            FILTER (
+                CALCULATETABLE (
+                    VALUES ( fact_sales[customer_key] ),
+                    KEEPFILTERS ( fact_sales[customer_key] <> 0 )
+                ),
+                [Orders] >= 2
+            )
+        )
+
+    /// Repeat customers divided by active customers.
+    MEASURE fact_sales[Repeat rate] =
+        DIVIDE ( [Repeat customers], [Active customers] )
+
+    /// Share of net revenue without a customer number.
+    MEASURE fact_sales[Unidentified share] =
+        DIVIDE (
+            CALCULATE ( [Net revenue], KEEPFILTERS ( fact_sales[customer_key] = 0 ) ),
+            [Net revenue]
+        )
+
+    /// Net revenue of the same days one year earlier.
+    MEASURE fact_sales[Net revenue previous year] =
+        CALCULATE (
+            [Net revenue],
+            SAMEPERIODLASTYEAR ( dim_date[date] ),
+            REMOVEFILTERS ( dim_date )
+        )
+
+    /// Growth of net revenue on the same days one year earlier.
+    MEASURE fact_sales[Net revenue growth] =
+        DIVIDE ( [Net revenue] - [Net revenue previous year], [Net revenue previous year] )
+
+    /// Customers of the cohort who ordered in their first month, which is all of them.
+    MEASURE fact_sales[Cohort size] =
+        CALCULATE ( [Active customers], fact_sales[months_since_first_order] = 0 )
+
+    /// Share of the cohort that ordered in the month shown.
+    MEASURE fact_sales[Cohort retention] =
+        IF ( NOT ISBLANK ( [Active customers] ), DIVIDE ( [Active customers], [Cohort size] ) )
+
+// Result 1: no filter. "Previous year" and "growth" are not in this table: they need a period.
+EVALUATE
+ROW (
+    "Net revenue", [Net revenue],
+    "Gross sales", [Gross sales],
+    "Returns value", [Returns value],
+    "Return rate", [Return rate],
+    "Orders", [Orders],
+    "Average order value", [Average order value],
+    "Units sold", [Units sold],
+    "Active customers", [Active customers],
+    "New customers", [New customers],
+    "Repeat customers", [Repeat customers],
+    "Repeat rate", [Repeat rate],
+    "Unidentified share", [Unidentified share]
+)
+
+// Result 2: one row per period, country and segment used in expected_values.csv.
+EVALUATE
+UNION (
+    CALCULATETABLE (
+        ROW (
+            "Filter", "Year 2",
+            "Net revenue", [Net revenue], "Gross sales", [Gross sales],
+            "Returns value", [Returns value], "Return rate", [Return rate],
+            "Orders", [Orders], "Average order value", [Average order value],
+            "Units sold", [Units sold], "Active customers", [Active customers],
+            "New customers", [New customers], "Repeat customers", [Repeat customers],
+            "Repeat rate", [Repeat rate], "Unidentified share", [Unidentified share],
+            "Previous year", [Net revenue previous year], "Growth", [Net revenue growth]
+        ),
+        dim_date[comparison_year] = "Year 2"
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Filter", "November 2011",
+            "Net revenue", [Net revenue], "Gross sales", [Gross sales],
+            "Returns value", [Returns value], "Return rate", [Return rate],
+            "Orders", [Orders], "Average order value", [Average order value],
+            "Units sold", [Units sold], "Active customers", [Active customers],
+            "New customers", [New customers], "Repeat customers", [Repeat customers],
+            "Repeat rate", [Repeat rate], "Unidentified share", [Unidentified share],
+            "Previous year", [Net revenue previous year], "Growth", [Net revenue growth]
+        ),
+        dim_date[month_start] = DATE ( 2011, 11, 1 )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Filter", "Year 2, France",
+            "Net revenue", [Net revenue], "Gross sales", [Gross sales],
+            "Returns value", [Returns value], "Return rate", [Return rate],
+            "Orders", [Orders], "Average order value", [Average order value],
+            "Units sold", [Units sold], "Active customers", [Active customers],
+            "New customers", [New customers], "Repeat customers", [Repeat customers],
+            "Repeat rate", [Repeat rate], "Unidentified share", [Unidentified share],
+            "Previous year", [Net revenue previous year], "Growth", [Net revenue growth]
+        ),
+        dim_date[comparison_year] = "Year 2",
+        dim_country[country] = "France"
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Filter", "Year 2, Champions",
+            "Net revenue", [Net revenue], "Gross sales", [Gross sales],
+            "Returns value", [Returns value], "Return rate", [Return rate],
+            "Orders", [Orders], "Average order value", [Average order value],
+            "Units sold", [Units sold], "Active customers", [Active customers],
+            "New customers", [New customers], "Repeat customers", [Repeat customers],
+            "Repeat rate", [Repeat rate], "Unidentified share", [Unidentified share],
+            "Previous year", [Net revenue previous year], "Growth", [Net revenue growth]
+        ),
+        dim_date[comparison_year] = "Year 2",
+        dim_customer[segment] = "Champions"
+    )
+)
+
+// Result 3: retention of three cohorts, to compare with expected_cohorts.csv.
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        dim_customer[cohort_month],
+        fact_sales[months_since_first_order],
+        "Customers", [Active customers],
+        "Cohort size", [Cohort size],
+        "Retention", [Cohort retention]
+    ),
+    dim_customer[cohort_month] IN { DATE ( 2010, 1, 1 ), DATE ( 2010, 9, 1 ), DATE ( 2011, 3, 1 ) },
+    fact_sales[months_since_first_order] <= 6
+)
+ORDER BY dim_customer[cohort_month], fact_sales[months_since_first_order]
